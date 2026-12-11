@@ -298,7 +298,7 @@
   align-items: center;
   height: 1.75rem;
   padding: 0 1rem;
-  border: 0.125rem solid var(--link-color, var(--cms-link, var(--color-earn-gray-400)));
+  border: 0.0625rem solid var(--link-color, var(--cms-link, var(--color-earn-gray-400)));
   border-radius: 1.25rem;
   background: transparent;
   font-family: var(--font-inter);
@@ -310,8 +310,7 @@
 }
 
 .actionGhost:hover {
-  border-color: var(--link-color, var(--cms-link, var(--color-earn-gold)));
-  color: var(--link-color, var(--cms-link, var(--color-earn-gold)));
+  background: color-mix(in srgb, var(--link-color, var(--cms-link, var(--color-earn-gray-400))) 40%, transparent);
 }
 
 .actionGhost:focus-visible {

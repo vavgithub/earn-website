@@ -22,6 +22,8 @@ function injectHeadSnippet(html: string) {
   for (const el of children) {
     const tag = el.tagName.toUpperCase()
     if (tag === 'SCRIPT') {
+      const scriptType = (el.getAttribute('type') || '').toLowerCase()
+      if (scriptType === 'application/ld+json') continue
       const s = document.createElement('script')
       for (const attr of Array.from(el.attributes)) {
         if (attr.name === 'text') continue

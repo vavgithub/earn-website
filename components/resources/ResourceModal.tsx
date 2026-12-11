@@ -126,7 +126,7 @@ function MethodologyFooter({ item }: { item: ResourceItemRecord }) {
               href="#"
               data-id={modalId}
               target="_blank"
-              className="login flex items-center justify-center h-9 border-2 border-earn-paper text-earn-orange px-6 py-1 rounded-full"
+              className="login flex items-center justify-center h-9 border border-earn-paper text-earn-orange px-6 py-1 rounded-full hover:bg-earn-paper/40"
             >
               Log In
             </a>

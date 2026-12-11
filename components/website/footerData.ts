@@ -56,7 +56,7 @@ export const DEFAULT_FOOTER_COPYRIGHT_HOLDER = 'EarnDLT®'
 function defaultAppLinks(): FooterLink[] {
   const links: FooterLink[] = []
   const registerUrl = process.env.NEXT_PUBLIC_APP_REGISTER_URL?.trim()
-  const loginUrl = process.env.NEXT_PUBLIC_APP_LOGIN_URL?.trim()
+  const loginUrl = process.env.NEXT_PUBLIC_APP_LOGIN_URL?.trim() || 'https://app.earndlt.com/login'
   if (registerUrl) links.push({ label: 'Get Started', href: registerUrl })
   if (loginUrl) links.push({ label: 'Login', href: loginUrl })
   return links

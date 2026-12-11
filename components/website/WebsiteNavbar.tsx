@@ -21,7 +21,7 @@ import {
 } from "./navigationData";
 import { navKeyFromLabel } from "@/lib/navKeyFromLabel";
 
-const appLoginUrl = process.env.NEXT_PUBLIC_APP_LOGIN_URL?.trim() ?? "";
+import { APP_LOGIN_URL } from "@/lib/appLoginUrl";
 
 /** Top-level item: orange by default, white semibold while hovered or its panel is open. */
 function topLinkClass(isActive: boolean) {
@@ -158,11 +158,10 @@ export function WebsiteNavbar({
             <div className={styles.loginRow}>
               <a
                 id="login-button"
-                href={appLoginUrl || "#"}
-                className={`login ${styles.loginLink}`}
-                {...(appLoginUrl
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
+                href={APP_LOGIN_URL}
+                className={styles.loginLink}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Login
               </a>

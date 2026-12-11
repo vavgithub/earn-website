@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { stegaClean } from 'next-sanity'
 import BlockRenderer from '@/components/blocks/BlockRenderer'
 import { BlogHeadInjector } from '@/components/blogs/BlogHeadInjector'
+import { ServerJsonLd } from '@/components/seo/ServerJsonLd'
 import { WebsiteChrome } from '@/components/website/WebsiteChrome'
 import { client } from '@/sanity/lib/client'
 import { getCachedCmsPageData } from '@/sanity/lib/cmsPagePageData'
@@ -117,6 +118,7 @@ export default async function CmsPage({
 
   return (
     <WebsiteChrome>
+      <ServerJsonLd html={headSnippet} />
       {headSnippet?.trim() ? <BlogHeadInjector html={headSnippet} /> : null}
       <div className="min-h-screen bg-earn-paper">
         {page.pageBuilder && page.pageBuilder.length > 0 ? (

@@ -12,6 +12,8 @@ import type { ResourcesHubData } from '@/types/resources'
 import { RESOURCES_INDEX_PATH } from '@/lib/resourcePaths'
 import { canonicalUrl } from '@/lib/siteCanonical'
 import { pageMetadata } from '@/lib/sitePageMetadata'
+import { client } from '@/sanity/lib/client'
+import { urlForImage } from '@/sanity/lib/image'
 import type { Metadata } from 'next'
 
 const description =
@@ -20,26 +22,42 @@ const description =
 const socialDescription =
   'Methodologies, framework reporting guides (SBTi, CDP, TCR), case studies, governance documentation, and industry analysis on verified emissions data, Quantified Emissions Tokens (QETs), and the EarnDLT registry.'
 
-const socialTitle = 'Earn Resources'
+const socialTitle = 'Resources | EarnDLT'
 
-export const metadata: Metadata = pageMetadata(RESOURCES_INDEX_PATH, {
-  title: 'Resources | Earn',
-  description,
-  openGraph: {
-    type: 'website',
-    siteName: 'Earn',
-    locale: 'en_US',
+export async function generateMetadata(): Promise<Metadata> {
+  let ogUrl: string | undefined
+  try {
+    const settings = await client.fetch<{ defaultListingImage?: { asset?: { _ref?: string } } } | null>(
+      `*[_id == "blogSettings"][0]{ defaultListingImage }`,
+    )
+    if (settings?.defaultListingImage) {
+      ogUrl = urlForImage(settings.defaultListingImage)?.width(1200).height(630).fit('crop').url()
+    }
+  } catch {
+    ogUrl = undefined
+  }
+
+  return pageMetadata(RESOURCES_INDEX_PATH, {
     title: socialTitle,
-    description: socialDescription,
-    url: canonicalUrl(RESOURCES_INDEX_PATH),
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@earndlt',
-    title: socialTitle,
-    description: socialDescription,
-  },
-})
+    description,
+    openGraph: {
+      type: 'website',
+      siteName: 'EarnDLT',
+      locale: 'en_US',
+      title: socialTitle,
+      description: socialDescription,
+      url: canonicalUrl(RESOURCES_INDEX_PATH),
+      ...(ogUrl ? { images: [{ url: ogUrl, width: 1200, height: 630 }] } : {}),
+    },
+    twitter: {
+      card: ogUrl ? 'summary_large_image' : 'summary',
+      site: '@earndlt',
+      title: socialTitle,
+      description: socialDescription,
+      ...(ogUrl ? { images: [ogUrl] } : {}),
+    },
+  })
+}
 
 function resourcesJsonLd() {
   const pageUrl = canonicalUrl(RESOURCES_INDEX_PATH)

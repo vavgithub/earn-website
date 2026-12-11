@@ -243,7 +243,7 @@ export function ghostButtonClasses(
       focusRing,
       sizeClasses[config.size],
       shapeClasses[config.shape],
-      'bg-transparent border-2 hover:bg-[var(--ghost-hover-bg)] hover:text-earn-paper',
+      'bg-transparent border hover:bg-[var(--ghost-hover-bg)]',
       'active:scale-[0.98]',
       extra,
     ]
@@ -251,7 +251,7 @@ export function ghostButtonClasses(
       .join(' '),
     style: {
       borderColor: outlineHex,
-      ['--ghost-hover-bg' as string]: outlineHex,
+      ['--ghost-hover-bg' as string]: `color-mix(in srgb, ${outlineHex} 40%, transparent)`,
       ...textColorStyle(config.textColor, config.textColor),
     },
   }

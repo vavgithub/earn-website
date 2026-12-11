@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { stegaClean } from "next-sanity";
 import BlockRenderer from "@/components/blocks/BlockRenderer";
 import { BlogHeadInjector } from "@/components/blogs/BlogHeadInjector";
+import { ServerJsonLd } from "@/components/seo/ServerJsonLd";
 import { WebsiteChrome } from "@/components/website/WebsiteChrome";
 import { resourcesArticlePath } from "@/lib/resourcePaths";
 import { getCanonicalOrigin, resolveCanonicalUrl } from "@/lib/siteCanonical";
@@ -127,6 +128,7 @@ export default async function ResourceArticlePage({
 
   return (
     <WebsiteChrome>
+      <ServerJsonLd html={headSnippet} />
       {headSnippet?.trim() ? <BlogHeadInjector html={headSnippet} /> : null}
       <article className="min-h-screen bg-earn-paper text-earn-work">
         {post.pageBuilder && post.pageBuilder.length > 0 ? (

@@ -262,10 +262,11 @@ export function HashDialogManager() {
     })
 
     const baseUrl = window.location.origin
-    const loginUrl = process.env.NEXT_PUBLIC_APP_LOGIN_URL?.trim()
+    const loginUrl = process.env.NEXT_PUBLIC_APP_LOGIN_URL?.trim() || 'https://app.earndlt.com/login'
     const registerUrl = process.env.NEXT_PUBLIC_APP_REGISTER_URL?.trim()
     document.querySelectorAll<HTMLAnchorElement>('.create-account, .login').forEach((link) => {
       const path = link.dataset.id || ''
+      if (link.id === 'login-button') return
       const isLogin = link.classList.contains('login')
       const appUrl = isLogin ? loginUrl : registerUrl
       if (!appUrl) return

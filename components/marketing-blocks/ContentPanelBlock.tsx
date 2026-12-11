@@ -114,7 +114,7 @@ function PromoButton({
   const className =
     variant === 'primary'
       ? `${promoButtonBase} bg-earn-gold text-earn-button-ink sm:px-9`
-      : `${promoButtonBase} border-2 border-solid border-earn-paper bg-transparent px-5 text-earn-paper sm:px-6`
+      : `${promoButtonBase} border border-solid border-earn-paper bg-transparent px-5 text-earn-paper hover:bg-earn-paper/40 sm:px-6`
 
   if (external || button.openInNewTab) {
     return (

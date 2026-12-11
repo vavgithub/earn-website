@@ -40,7 +40,7 @@ const variantClasses: Record<FilledButtonVariant, string> = {
   primary:
     'bg-brand-darkgreen text-earn-paper border-2 border-transparent hover:bg-brand-green hover:shadow-md hover:shadow-black/20 active:bg-earn-ink active:shadow-none active:scale-[0.98]',
   outline:
-    'bg-transparent text-brand-darkgreen border-2 border-brand-darkgreen hover:bg-brand-darkgreen hover:text-earn-paper active:scale-[0.98]',
+    'bg-transparent text-brand-darkgreen border border-brand-darkgreen hover:bg-brand-darkgreen/40 active:scale-[0.98]',
   brand:
     'bg-brand-red text-white border-2 border-transparent hover:brightness-110 active:brightness-95 active:scale-[0.98]',
 }
